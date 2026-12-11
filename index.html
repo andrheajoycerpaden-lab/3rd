@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy 3rd Monthsary</title>
+<meta name="claude:search" content="An interactive greeting card that says Happy 3rd Monthsary. Tap the card to open it and a bouquet of deep maroon lilies blooms beside a love message. Burgundy and blush palette, like a digital lily bouquet e-card for an anniversary.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3e4e8;--ink:#4a0d1c;--paper:#fff7f8;--wine:#7a0f2b;--deep:#4a0d1c;--blush:#e9b3c0;--shadow:rgba(74,13,28,.3);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c0b11;--shadow:rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg:#1c0b11}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);display:flex;align-items:center;justify-content:center;font-family:'Caveat',cursive,sans-serif;overflow-x:hidden}
+.stage{position:relative;width:min(92vw,420px);height:min(74vh,580px);perspective:1400px}
+.card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
+.stage.open .card{transform:translateX(50%)}
+.page,.cover{position:absolute;inset:0;border-radius:6px 18px 18px 6px;background:var(--paper);box-shadow:0 18px 40px var(--shadow);backface-visibility:hidden}
+.page{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:30px 24px 0;text-align:center;color:var(--ink);overflow:hidden}
+.cover{transform-origin:left center;transition:transform 1.1s cubic-bezier(.5,0,.2,1);background:linear-gradient(160deg,#9b1b3a,#4a0d1c);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;font:inherit;color:#fff;width:100%;z-index:3}
+.cover:focus-visible{outline:3px solid var(--blush);outline-offset:4px}
+.stage.open .cover{transform:rotateY(-170deg);pointer-events:none}
+.cover h1{font-family:'Gloock',serif;font-weight:400;font-size:2rem;margin:0;line-height:1.1}
+.cover span{font-size:2rem;color:var(--blush)}
+.inside{z-index:1}
+.inside h2{font-family:'Gloock',serif;font-weight:400;font-size:clamp(1.4rem,6vw,1.9rem);line-height:1.1;margin:0 0 4px;color:var(--wine)}
+.inside p{font-size:1.35rem;line-height:1.15;margin:0;max-width:21ch}
+.bouquet{flex:1;min-height:0;width:125%;max-width:none;margin-top:6px}
+.rose{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .9s cubic-bezier(.3,1.5,.5,1) var(--d)}
+.fade{opacity:0;transition:opacity .9s ease var(--d)}
+.stage.open .rose{transform:scale(1)}
+.stage.open .fade{opacity:1}
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-20px;width:12px;height:16px;background:#8a1230;border-radius:80% 0 80% 0;opacity:0;animation:fall linear infinite}
+.stage.open~.petals .petal{opacity:.8}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.petal{animation:none}.card,.cover,.rose,.fade{transition-duration:.01s}}
+@media (max-width:520px){.stage.open .card{transform:translateX(0)}.stage.open .cover{transform:rotateY(-170deg) translateX(100%);opacity:0;transition:opacity .6s}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="card">
+    <section class="page inside" aria-label="Card message">
+      <h2>Happy 3rd Monthsary!</h2>
+      <p style="font-family:'Gloock',serif;font-weight:400;font-size:clamp(1.4rem,6vw,1.9rem);line-height:1.1;color:var(--wine)">I love you baby</p>
+      <svg class="bouquet" id="bouquet" viewBox="0 0 300 300" preserveAspectRatio="xMidYMax meet" aria-label="Bouquet of maroon roses"></svg>
+    </section>
+    <button class="cover" id="cover" aria-label="Open the card">
+      <span>Tap this :) </span>
+    </button>
+  </div>
+</div>
+<div class="petals" id="petals" aria-hidden="true"></div>
+<script>
+function lily(cx,cy,r,d,rot){
+  var s='<g class="rose" style="--d:'+d+'s"><g transform="translate('+cx+','+cy+') rotate('+rot+') scale('+(r/32)+')">';
+  var P='M0 0C17 -6 19 -23 0 -34C-19 -23 -17 -6 0 0Z';
+  [30,150,270].forEach(function(a){s+='<g transform="rotate('+a+')"><path d="'+P+'" fill="#6a0c25" stroke="#3a0a17" stroke-width=".8"/><path d="M0 -3L0 -28" stroke="#b03050" stroke-width="1" opacity=".5"/></g>'});
+  [90,210,330].forEach(function(a){s+='<g transform="rotate('+a+') scale(1.04)"><path d="'+P+'" fill="#8e1433" stroke="#3a0a17" stroke-width=".8"/><path d="M0 -3L0 -29" stroke="#d65a76" stroke-width="1.2" opacity=".6"/><path d="M0 -6C4 -10 4 -18 0 -24C-4 -18 -4 -10 0 -6Z" fill="#a3173a" opacity=".7"/></g>'});
+  [[-4,-14],[4,-16],[-2,-22],[6,-23],[-6,-21]].forEach(function(p){[0,120,240].forEach(function(a){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1" fill="#3a0a17" opacity=".75" transform="rotate('+a+')"/>'})});
+  s+='<circle r="6" fill="#e9b3c0" opacity=".85"/><circle r="3" fill="#ffc94a" opacity=".9"/>';
+  [0,60,120,180,240,300].forEach(function(a,i){var l=15+(i%2)*3;s+='<g transform="rotate('+(a+15)+')"><path d="M0 0Q2 -'+(l/2)+' 0 -'+l+'" stroke="#e9b3c0" stroke-width="1" fill="none"/><ellipse cy="-'+(l+1)+'" rx="1.8" ry="3.8" fill="#ffc94a"/></g>'});
+  return s+'</g></g>';
+}
+(function(){
+  var b='',i,k;
+  var cx0=150,cy0=172,M=Math;
+  // leaves radiating behind roses
+  var la=[[-105,118],[-85,132],[-62,140],[-40,146],[-20,142],[20,142],[40,146],[62,140],[85,132],[105,118]];
+  la.forEach(function(l,n){b+='<g class="fade" style="--d:'+(n*.06)+'s"><g transform="translate('+cx0+','+cy0+') rotate('+l[0]+') scale('+(l[1]/72)+')"><path d="M0 0C13 -22 13 -50 0 -72C-13 -50 -13 -22 0 0Z" fill="#2f5a40"/><path d="M0 -4L0 -64" stroke="#4d7a5a" stroke-width="1.6"/></g></g>'});
+  // baby's breath sprigs
+  [-85,-65,-45,-25,25,45,65,85].forEach(function(a,n){
+    var r=a*M.PI/180,L=150-22*M.abs(M.sin(r)),ex=cx0+M.sin(r)*L,ey=cy0-M.cos(r)*L,s='<g class="fade" style="--d:'+(.6+n*.05)+'s"><line x1="'+cx0+'" y1="'+cy0+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="#4d7a5a" stroke-width="1.2"/>';
+    [[0,0,4.5],[-6,7,3.5],[6,6,3.5],[0,13,3]].forEach(function(d){s+='<circle cx="'+(ex+d[0]).toFixed(1)+'" cy="'+(ey+d[1]).toFixed(1)+'" r="'+d[2]+'" fill="#fff" opacity=".95"/>'});
+    b+=s+'</g>'});
+  // roses, back to front
+  b+=lily(150,76,42,.3,0)+lily(90,110,37,.42,25)+lily(210,110,37,.5,-20)+lily(58,152,31,.62,10)+lily(242,152,31,.7,-15)+lily(120,142,40,.85,15)+lily(180,142,40,.95,-10)+lily(150,174,38,1.1,30);
+  // wrapping paper
+  b+='<g class="fade" style="--d:1.35s">'+
+    '<path d="M54 182 Q102 164 150 184 Q198 164 246 182 L168 292 L132 292Z" fill="#f6dbe1"/>'+
+    '<path d="M54 182 L150 204 L132 292Z" fill="#e9b3c0"/>'+
+    '<path d="M246 182 L150 204 L168 292Z" fill="#f0c6d1"/>'+
+    '<path d="M54 182 L150 204 L246 182" fill="none" stroke="#c98a9b" stroke-width="1.5"/></g>';
+  // ribbon bow
+  b+='<g class="fade" style="--d:1.55s"><path d="M150 226C108 190 96 246 150 234Z" fill="#7a0f2b"/><path d="M150 226C192 190 204 246 150 234Z" fill="#8e1433"/><path d="M148 234L130 276L146 268L150 282Z" fill="#6a0c25"/><path d="M152 234L170 276L154 268L150 282Z" fill="#7a0f2b"/><circle cx="150" cy="230" r="7" fill="#4a0d1c"/></g>';
+  document.getElementById('bouquet').innerHTML=b;
+
+
+  var pe=document.getElementById('petals'),ph='';
+  for(i=0;i<14;i++){ph+='<i class="petal" style="left:'+(Math.random()*100)+'%;animation-duration:'+(7+Math.random()*7)+'s;animation-delay:'+(-Math.random()*10)+'s"></i>'}
+  pe.innerHTML=ph;
+
+  var st=document.getElementById('stage');
+  document.getElementById('cover').addEventListener('click',function(){st.classList.add('open')});
+})();
+</script>
+</body>
+</html>
